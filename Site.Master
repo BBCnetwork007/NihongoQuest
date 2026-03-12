@@ -1,0 +1,73 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NihongoQuest.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> | Nihongo Quest</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/main.css" rel="stylesheet" />
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form runat="server">
+
+        <!-- NAVBAR -->
+        <nav style="background-color:#c0392b; padding:0 30px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.2);">
+            <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; height:65px;">
+                
+                <!-- Brand -->
+                <a href="/" style="font-size:22px; font-weight:bold; color:white; text-decoration:none; display:flex; align-items:center; gap:8px;">
+                    🎌 Nihongo Quest
+                </a>
+
+                <!-- Right side links -->
+                <div style="display:flex; align-items:center; gap:25px;">
+
+                    <!-- Guest Panel -->
+                    <asp:Panel ID="pnlGuest" runat="server">
+                        <div style="display:flex; align-items:center; gap:25px;">
+                            <a href="/CoursePreview.aspx" style="color:white; text-decoration:none; font-size:15px;">Courses</a>
+                            <a href="/About.aspx" style="color:white; text-decoration:none; font-size:15px;">About</a>
+                            <a href="/Login.aspx" style="background:white; color:#c0392b; padding:8px 22px; border-radius:25px; font-weight:bold; font-size:15px; text-decoration:none;">Login</a>
+                            <a href="/Register.aspx" style="background:transparent; color:white; padding:8px 22px; border-radius:25px; font-weight:bold; font-size:15px; text-decoration:none; border:2px solid white;">Register</a>
+                        </div>
+                    </asp:Panel>
+
+                    <!-- Member Panel -->
+                    <asp:Panel ID="pnlMember" runat="server" Visible="false">
+                        <div style="display:flex; align-items:center; gap:25px;">
+                            <a href="/Member/MemberDashboard.aspx" style="color:white; text-decoration:none; font-size:15px;">Dashboard</a>
+                            <a href="/Member/Profile.aspx" style="color:white; text-decoration:none; font-size:15px;">My Profile</a>
+                            <a href="/Member/Progress.aspx" style="color:white; text-decoration:none; font-size:15px;">Progress</a>
+                            <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" style="background:white; color:#c0392b; padding:8px 22px; border-radius:25px; font-weight:bold; font-size:15px; text-decoration:none; border:none; cursor:pointer;">Logout</asp:LinkButton>
+                        </div>
+                    </asp:Panel>
+
+                    <!-- Admin Panel -->
+                    <asp:Panel ID="pnlAdmin" runat="server" Visible="false">
+                        <div style="display:flex; align-items:center; gap:25px;">
+                            <a href="/Admin/AdminDashboard.aspx" style="color:white; text-decoration:none; font-size:15px;">Admin Panel</a>
+                            <asp:LinkButton ID="btnLogoutAdmin" runat="server" OnClick="btnLogout_Click" style="background:white; color:#c0392b; padding:8px 22px; border-radius:25px; font-weight:bold; font-size:15px; text-decoration:none; border:none; cursor:pointer;">Logout</asp:LinkButton>
+                        </div>
+                    </asp:Panel>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT -->
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2025 Nihongo Quest. All rights reserved.</p>
+            <p>Developed by Group 12 | CT050-3-2-WAPP | APU</p>
+        </footer>
+
+    </form>
+</body>
+</html>
